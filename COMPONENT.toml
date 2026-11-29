@@ -1,5 +1,12 @@
+# ---
+# schema: .sigmaos-component JSON schema (see https://example.com/sigmaos-component-spec)
+# ---
+
 [component]
-name = "SigmaOS-sigma-kernel"
+name = "sigmaos-sigma-kernel"
+kind = "kernel"
+version = "0.1.0"
+format = "custom-rust"
 tier = 2
 stability = "scaffold"
 language = "rust"
