@@ -348,6 +348,7 @@ mod bump {
 static GLOBAL: bump::Bump = bump::Bump;
 
 /// Panic handler — log and halt.
+#[cfg(not(test))]
 #[panic_handler]
 fn panic(info: &core::panic::PanicInfo) -> ! {
     arch::log("sigma-kernel: PANIC\n");

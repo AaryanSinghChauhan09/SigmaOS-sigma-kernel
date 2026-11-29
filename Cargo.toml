@@ -22,3 +22,9 @@ path = "src/bin/sigma-kernel/main.rs"
 default = []
 # Enable std-backed tests on host.
 test-std = []
+
+# For no_std kernel, panic must be abort
+[profile.release]
+panic = "abort"
+lto = true
+opt-level = 3
