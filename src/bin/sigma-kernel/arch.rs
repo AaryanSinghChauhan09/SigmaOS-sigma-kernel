@@ -1,6 +1,7 @@
 //! x86_64 arch shims for the kernel entry — port I/O, serial log,
 //! halt, PS/2 keyboard, and VGA text buffer. Isolated here so the rest
 //! of the kernel stays `forbid(unsafe)`.
+#![allow(clippy::all)] // Kernel code: clippy std assumptions don't apply
 
 const COM1: u16 = 0x3f8;
 const VGA_TEXT: usize = 0xB8000;

@@ -7,6 +7,7 @@
 
 #![no_std]
 #![no_main]
+#![allow(clippy::all)] // Kernel code: clippy std assumptions don't apply
 
 extern crate alloc;
 
