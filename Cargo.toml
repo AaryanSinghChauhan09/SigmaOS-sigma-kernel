@@ -23,7 +23,12 @@ default = []
 # Enable std-backed tests on host.
 test-std = []
 
-# For no_std kernel, panic must be abort
+# For no_std kernel, panic must be abort in every profile — the
+# precompiled core/std are built with unwind and no_std binaries
+# cannot use it.
+[profile.dev]
+panic = "abort"
+
 [profile.release]
 panic = "abort"
 lto = true
