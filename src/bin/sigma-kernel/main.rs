@@ -8,8 +8,8 @@
 #![no_std]
 #![no_main]
 #![allow(clippy::all)] // Kernel code: clippy std assumptions don't apply
-#![allow(dead_code)]   // Kernel constants/methods may be unused in test builds
-#![allow(unused)]      // Kernel code has different unused rules than std
+#![allow(dead_code)] // Kernel constants/methods may be unused in test builds
+#![allow(unused)] // Kernel code has different unused rules than std
 
 extern crate alloc;
 
@@ -451,7 +451,7 @@ pub struct ProcSlot {
     pub exit_code: u64,
     pub pml4: u64,
     pub brk: u64,
-    pub frame_count: u16, // Number of user frames allocated (for teardown)
+    pub frame_count: u16,      // Number of user frames allocated (for teardown)
     pub fds: [FdEnt; MAX_FDS], // Per-process file descriptor table
     /// Working directory (NUL-padded, cwd_len valid bytes).
     pub cwd: [u8; 64],
@@ -511,8 +511,14 @@ pub struct FdEnt {
 }
 
 pub static mut PIPES: [Pipe; MAX_PIPES] = [
-    Pipe::new(), Pipe::new(), Pipe::new(), Pipe::new(),
-    Pipe::new(), Pipe::new(), Pipe::new(), Pipe::new(),
+    Pipe::new(),
+    Pipe::new(),
+    Pipe::new(),
+    Pipe::new(),
+    Pipe::new(),
+    Pipe::new(),
+    Pipe::new(),
+    Pipe::new(),
 ];
 
 pub static mut PROCS: [ProcSlot; NPROCS] = [ProcSlot {
@@ -1011,20 +1017,14 @@ unsafe fn sys_fork() -> i64 {
     let mut va = kernel::process::USER_LOAD_BASE;
     let top = kernel::process::USER_STACK_TOP;
     while va < top {
-        if let Some((_pte, e)) =
-            kernel::usermem::user_pte(pml4, va, &arch::IdentityPhysMem)
-        {
+        if let Some((_pte, e)) = kernel::usermem::user_pte(pml4, va, &arch::IdentityPhysMem) {
             if e & kernel::usermem::P_USER != 0 {
                 let src = e & PTE_PHYS;
                 match alloc.alloc_frame() {
                     Some(dst) => {
                         // SAFETY: phys==virt identity map; both frames
                         // are owned (src by parent, dst just allocated).
-                        core::ptr::copy_nonoverlapping(
-                            src as *const u8,
-                            dst as *mut u8,
-                            4096,
-                        );
+                        core::ptr::copy_nonoverlapping(src as *const u8, dst as *mut u8, 4096);
                         pages.push((va, dst));
                         copied.push(dst);
                     }
@@ -1185,8 +1185,7 @@ unsafe fn sys_exec(
         kernel::usermem::free_user_frames(old_pml4, alloc, &mut arch::IdentityPhysMem);
         kernel::usermem::free_user_tables(old_pml4, alloc, &mut arch::IdentityPhysMem);
     }
-    let frame_count =
-        (img.segments.iter().map(|s| s.frames).sum::<u64>() + img.stack_pages) as u16;
+    let frame_count = (img.segments.iter().map(|s| s.frames).sum::<u64>() + img.stack_pages) as u16;
     // Fresh ctx: entry/rsp/rflags/cr3; all other regs zeroed.
     let c = &mut CTX[CUR_PROC];
     for v in c.iter_mut() {
@@ -1390,7 +1389,10 @@ unsafe fn sys_statfs(p_ptr: u64, p_len: u64, b_ptr: u64, b_len: u64) -> i64 {
 /// (80 bytes each, NUL-padded path). kind: 1=initramfs, 2=fat32, 3=other.
 unsafe fn sys_mountlist(ptr: u64, len: u64) -> i64 {
     const REC: usize = 80;
-    let mounts = unsafe { sys_vfs() }.mounts.values().collect::<alloc::vec::Vec<_>>();
+    let mounts = unsafe { sys_vfs() }
+        .mounts
+        .values()
+        .collect::<alloc::vec::Vec<_>>();
     let need = 8 + mounts.len() * REC;
     if ptr == 0 || (len as usize) < need {
         return -22;
@@ -1472,9 +1474,7 @@ unsafe fn sys_exit(code: u64) -> i64 {
     }
     let p = parent as usize;
     // Wake parent if it's sleeping on this child (or on ANY child).
-    if PROCS[p].sleeping
-        && (PROCS[p].wait_pid == PROCS[cur].pid || PROCS[p].wait_pid == WAIT_ANY)
-    {
+    if PROCS[p].sleeping && (PROCS[p].wait_pid == PROCS[cur].pid || PROCS[p].wait_pid == WAIT_ANY) {
         PROCS[p].sleeping = false;
         PROCS[p].wait_pid = 0;
         CTX[p][cx::RAX] = code as i64 as u64;

@@ -2,8 +2,8 @@
 //! halt, PS/2 keyboard, and VGA text buffer. Isolated here so the rest
 //! of the kernel stays `forbid(unsafe)`.
 #![allow(clippy::all)] // Kernel code: clippy std assumptions don't apply
-#![allow(dead_code)]   // Kernel constants/methods may be unused in test builds
-#![allow(unused)]      // Kernel code has different unused rules than std
+#![allow(dead_code)] // Kernel constants/methods may be unused in test builds
+#![allow(unused)] // Kernel code has different unused rules than std
 
 const COM1: u16 = 0x3f8;
 const VGA_TEXT: usize = 0xB8000;
@@ -681,10 +681,7 @@ fn proc_content(path: &str) -> Option<alloc::vec::Vec<u8>> {
                     kernel::vfs::FsKind::Proc => "proc",
                     kernel::vfs::FsKind::Other => "other",
                 };
-                s.push_str(&alloc::format!(
-                    "none {} {} rw,relatime 0 0\n",
-                    m.path, k
-                ));
+                s.push_str(&alloc::format!("none {} {} rw,relatime 0 0\n", m.path, k));
             }
             s
         }
