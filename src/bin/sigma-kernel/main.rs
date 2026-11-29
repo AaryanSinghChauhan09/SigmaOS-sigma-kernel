@@ -8,6 +8,8 @@
 #![no_std]
 #![no_main]
 #![allow(clippy::all)] // Kernel code: clippy std assumptions don't apply
+#![allow(dead_code)]   // Kernel constants/methods may be unused in test builds
+#![allow(unused)]      // Kernel code has different unused rules than std
 
 extern crate alloc;
 
