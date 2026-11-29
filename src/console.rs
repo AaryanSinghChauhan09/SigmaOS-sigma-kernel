@@ -257,7 +257,7 @@ mod tests {
         let mut c = con();
         c.write_str("a\nb");
         assert_eq!(c.cursor(), (1, 1));
-        let (ch, _) = c.buf().cell(COLS + 0);
+        let (ch, _) = c.buf().cell(COLS);
         assert_eq!(ch, b'b');
     }
 

@@ -228,8 +228,8 @@ mod tests {
         let mut d = dev();
         assert!(d.read_sector(4).is_err());
         let mut s = [0u8; 512];
-        for i in 0..512 {
-            s[i] = (i % 256) as u8;
+        for (i, byte) in s.iter_mut().enumerate() {
+            *byte = (i % 256) as u8;
         }
         d.write_sector(1, &s).unwrap();
         assert_eq!(d.read_sector(1).unwrap(), s);

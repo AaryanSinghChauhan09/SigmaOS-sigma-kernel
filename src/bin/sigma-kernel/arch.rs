@@ -303,7 +303,7 @@ impl kernel::syscall::KernelServices for TrapSvc {
         }
         len as i64
     }
-    fn exit(&mut self, code: u64) -> ! {
+    fn exit(&mut self, _code: u64) -> ! {
         log("sigma-kernel: user exit\n");
         loop {
             core::hint::spin_loop()
@@ -454,7 +454,7 @@ impl kernel::syscall::KernelServices for TrapSvc {
                 };
                 // SAFETY: phys is a freshly allocated frame we own;
                 // identity-mapped, so direct zeroing is valid.
-                unsafe { core::ptr::write_bytes(phys as *mut u8, 0, 4096) };
+                core::ptr::write_bytes(phys as *mut u8, 0, 4096);
                 let r = kernel::usermem::map_user_page(
                     pml4,
                     v,
@@ -489,7 +489,7 @@ impl kernel::syscall::KernelServices for TrapSvc {
                 x ^= x >> 12;
                 x ^= x << 25;
                 x ^= x >> 27;
-                unsafe { RSEED = x };
+                RSEED = x;
                 *b = (x.wrapping_mul(0x2545F4914F6CDD1D) >> 56) as u8;
             }
         }
@@ -525,7 +525,7 @@ impl kernel::syscall::KernelServices for TrapSvc {
                 };
                 // SAFETY: phys is a freshly allocated frame we own;
                 // identity-mapped, so direct zeroing is valid.
-                unsafe { core::ptr::write_bytes(phys as *mut u8, 0, 4096) };
+                core::ptr::write_bytes(phys as *mut u8, 0, 4096);
                 let r = kernel::usermem::map_user_page(
                     pml4,
                     v,

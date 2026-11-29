@@ -772,7 +772,7 @@ unsafe fn read_spawn_args(
     if n > 15 {
         return Err(-22);
     }
-    let mut read_descs =
+    let read_descs =
         |base: u64, count: usize| -> Result<alloc::vec::Vec<alloc::vec::Vec<u8>>, i64> {
             let mut out = alloc::vec::Vec::with_capacity(count);
             for i in 0..count {

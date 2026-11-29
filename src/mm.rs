@@ -192,7 +192,7 @@ mod tests {
         let mut a = FrameAllocator::new(&[region(0x100000, 0x10000)]).unwrap();
         assert_eq!(a.total_frames(), 16);
         let p = a.alloc_frame().unwrap();
-        assert!(p >= 0x100000 && p < 0x110000);
+        assert!((0x100000..0x110000).contains(&p));
         assert_eq!(a.free_frames(), 15);
         a.free_frame(p);
         assert_eq!(a.free_frames(), 16);

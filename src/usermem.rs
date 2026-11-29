@@ -488,14 +488,14 @@ mod tests {
         let user_pages = vec![(0x400000u64, 0x800000u64)];
         let t = build_user_tables(&user_pages, 0x200000, &mut a, &mut mem).unwrap();
         assert_ne!(t.cr3, 0);
-        assert!(t.cr3 % FRAME == 0);
+        assert!(t.cr3.is_multiple_of(FRAME));
         // PML4[0] present
         assert_ne!(mem.read_u64(t.cr3) & P_PRESENT, 0);
         // walk to the user PT and check the 4K entry has U/S
         let pdpt = mem.read_u64(t.cr3) & !0xfff;
         let pd = mem.read_u64(pdpt) & !0xfff;
         let pt = mem.read_u64(pd + 2 * 8) & !0xfff;
-        let e = mem.read_u64(pt + 0 * 8);
+        let e = mem.read_u64(pt);
         assert_eq!(e & !0xfff, 0x800000);
         assert_ne!(e & P_USER, 0);
         assert_ne!(e & P_PRESENT, 0);
