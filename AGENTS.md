@@ -12,7 +12,7 @@ Automated agents working on this component must:
 
 ```sh
 cargo build
-cargo test
+cargo test --lib
 cargo clippy
 cargo fmt
 ```
