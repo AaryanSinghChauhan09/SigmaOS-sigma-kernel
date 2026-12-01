@@ -1,12 +1,12 @@
 # SigmaOS-sigma-kernel Component Wiki
 
 ## Overview
-The SigmaOS-sigma-kernel is the core kernel component of the SigmaOS sovereign operating system. This improved kernel implementation incorporates design principles from Linux, Arch Linux, and Omarchy Linux, providing a robust, performant, and modular foundation for the operating system. The kernel supports the SigmaOS component architecture and enables efficient resource management, process scheduling, memory handling, and hardware abstraction.
+The SigmaOS-sigma-kernel is the core kernel component of the SigmaOS sovereign operating system. This improved kernel implementation incorporates design principles from Linux, Arch Linux, and SigmaOS Linux, providing a robust, performant, and modular foundation for the operating system. The kernel supports the SigmaOS component architecture and enables efficient resource management, process scheduling, memory handling, and hardware abstraction.
 
 ## Principles
 - **Single Responsibility**: The kernel has a single well-defined purpose: providing core operating system services to all SigmaOS components, including process management, memory management, hardware abstraction, and system calls
 - **Abstraction**: Clear abstraction over the component's APIs and functionality, hiding implementation details from upper-layer components and applications
-- **Fail-Fast on Initialization Errors**: Fail-fast principle for initialization errors — the kernel panics immediately rather than continuing in an inconsistent state, following Linux kernel philosophy and Omarchy sovereign design
+- **Fail-Fast on Initialization Errors**: Fail-fast principle for initialization errors — the kernel panics immediately rather than continuing in an inconsistent state, following Linux kernel philosophy and SigmaOS sovereign design
 - **Deterministic Setup**: Deterministic initialization and configuration — the kernel boot process is reproducible and predictable, reflecting Arch Linux's KISS principle and SigmaOS's goal-based architecture
 - **Clear Abstraction Over APIs**: Well-defined, clear system call interface and kernel APIs that are stable and versioned, enabling component compatibility across SigmaOS releases
 - **Composition over Inheritance for Extensions**: Use composition patterns for kernel extensions and drivers rather than class inheritance, following SigmaOS modular architecture principles and Linux kernel module philosophy
