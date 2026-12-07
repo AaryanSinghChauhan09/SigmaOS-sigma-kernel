@@ -2,7 +2,7 @@
 //!
 //! ISO image generation and disk installation configuration.
 
-use alloc::string::{String, ToString};
+use alloc::string::String;
 use alloc::vec;
 use alloc::vec::Vec;
 
@@ -148,23 +148,12 @@ impl IsoConfig {
         self.validate()?;
 
         // Simulated build process
-        let build_steps = vec![
-            "Creating directory structure".to_string(),
-            alloc::format!("Copying kernel from {}", self.kernel_path),
-            alloc::format!("Copying initramfs from {}", self.initramfs_path),
-            alloc::format!("Generating {}", self.bootloader.config_path),
-            "Creating ISO 9660 filesystem".to_string(),
-            "Adding multi-boot headers".to_string(),
-            alloc::format!("Writing ISO to {}", self.output_path),
-        ];
-
-        for step in build_steps {
-            // In real implementation, execute these steps
-            let _ = step;
-        }
-
-        Ok(alloc::format!(
-            "ISO built successfully: {}",
+        // This crate is #![no_std]: real filesystem/process IO is not
+        // possible here. ISO construction lives in the userland
+        // installer (sigmaos-install / the ISO build pipeline), which
+        // uses this config only for planning via plan_install().
+        Err(alloc::format!(
+            "ISO build requires the userland installer; use plan_install() for the step list (target: {})",
             self.output_path
         ))
     }
@@ -184,30 +173,13 @@ impl IsoConfig {
         self.validate()?;
 
         // Simulated installation process
-        let install_steps = vec![
-            alloc::format!("Partitioning {}", self.disk_config.device),
-            alloc::format!(
-                "Creating partition table: {:?}",
-                self.disk_config.partition_table
-            ),
-            alloc::format!(
-                "Formatting partitions with {:?}",
-                self.disk_config.filesystem
-            ),
-            "Mounting filesystems".to_string(),
-            "Extracting system files".to_string(),
-            "Installing bootloader".to_string(),
-            "Generating fstab".to_string(),
-            "Configuring network".to_string(),
-            "Installation complete".to_string(),
-        ];
-
-        for step in install_steps {
-            // In real implementation, execute these steps
-            let _ = step;
-        }
-
-        Ok(())
+        // Partitioning/formatting a live disk requires the userland
+        // installer running with privileges; a no_std kernel crate
+        // cannot and must not report success for it.
+        Err(alloc::format!(
+            "disk install requires the userland installer (sigmaos-install); plan: {}",
+            self.plan_install()
+        ))
     }
 
     /// Generate installation plan (dry-run).
