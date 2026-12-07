@@ -8,6 +8,7 @@
 #![no_std]
 #![no_main]
 #![allow(clippy::all)] // Kernel code: clippy std assumptions don't apply
+#![allow(static_mut_refs)] // no_std kernel: deliberate static-mut access model (no Mutex primitive; single-CPU boot paths)
 #![allow(dead_code)] // Kernel constants/methods may be unused in test builds
 #![allow(unused)] // Kernel code has different unused rules than std
 
