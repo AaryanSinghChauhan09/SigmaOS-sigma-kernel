@@ -159,7 +159,7 @@ impl SetScanout {
     }
 }
 
-/// virtio_gpu_transfer_to_host_2d — 24 bytes.
+/// virtio_gpu_transfer_to_host_2d — 32 bytes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct TransferToHost2d {
     pub r#type: u32,
@@ -172,19 +172,33 @@ pub struct TransferToHost2d {
 }
 
 impl TransferToHost2d {
-    /// Encode: type, resource_id, then virtio_gpu_box (16B), then offset.
-    pub fn encode(&self) -> [u8; 24] {
-        let mut b = [0u8; 24];
+    /// Wire layout: type, resource_id, virtio_gpu_box (x,y,w,h), offset.
+    pub fn encode(&self) -> [u8; 32] {
+        let mut b = [0u8; 32];
         b[0..4].copy_from_slice(&self.r#type.to_le_bytes());
         b[4..8].copy_from_slice(&self.resource_id.to_le_bytes());
-        // box: x,y,w,h at 8..24 (16 bytes) — actually box is 4xu32=16B
-        // then offset u64 — total struct is 40 bytes; our encode is
-        // simplified for the common single-rect case.
         b[8..12].copy_from_slice(&self.box_x.to_le_bytes());
         b[12..16].copy_from_slice(&self.box_y.to_le_bytes());
         b[16..20].copy_from_slice(&self.box_w.to_le_bytes());
         b[20..24].copy_from_slice(&self.box_h.to_le_bytes());
+        b[24..32].copy_from_slice(&self.offset.to_le_bytes());
         b
+    }
+
+    /// Decode a 32-byte wire buffer.
+    pub fn decode(b: &[u8]) -> Result<Self, KernelError> {
+        if b.len() < 32 {
+            return Err(KernelError::InvalidArg("short transfer_to_host_2d"));
+        }
+        Ok(Self {
+            r#type: u32::from_le_bytes(b[0..4].try_into().unwrap()),
+            resource_id: u32::from_le_bytes(b[4..8].try_into().unwrap()),
+            box_x: u32::from_le_bytes(b[8..12].try_into().unwrap()),
+            box_y: u32::from_le_bytes(b[12..16].try_into().unwrap()),
+            box_w: u32::from_le_bytes(b[16..20].try_into().unwrap()),
+            box_h: u32::from_le_bytes(b[20..24].try_into().unwrap()),
+            offset: u64::from_le_bytes(b[24..32].try_into().unwrap()),
+        })
     }
 }
 
@@ -342,6 +356,23 @@ mod tests {
             resource_id: 7,
         };
         assert_eq!(SetScanout::decode(&s.encode()).unwrap(), s);
+    }
+
+    #[test]
+    fn transfer_to_host_2d_roundtrip() {
+        let t = TransferToHost2d {
+            r#type: cmd::TRANSFER_TO_HOST_2D,
+            resource_id: 9,
+            box_x: 10,
+            box_y: 20,
+            box_w: 640,
+            box_h: 480,
+            offset: 0xdead_beef,
+        };
+        let enc = t.encode();
+        assert_eq!(enc.len(), 32);
+        assert_eq!(TransferToHost2d::decode(&enc).unwrap(), t);
+        assert!(TransferToHost2d::decode(&enc[..24]).is_err());
     }
 
     #[test]
