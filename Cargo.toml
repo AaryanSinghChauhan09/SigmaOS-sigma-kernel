@@ -12,7 +12,7 @@ path = "src/lib.rs"
 [dependencies]
 
 [build-dependencies]
-sigmaos-sigma-bootloader = { path = "../SigmaOS-sigma-bootloader" }
+sigmaos-sigma-bootloader = { git = "https://github.com/AaryanSinghChauhan09/SigmaOS-sigma-bootloader.git", rev = "e20254ed52e0f740fce833a10bf5cb4c4bd7df49" }
 
 [[bin]]
 name = "sigma-kernel"
