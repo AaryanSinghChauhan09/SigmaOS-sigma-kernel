@@ -1,6 +1,6 @@
 ---
 name: sigmaos-sigma-kernel-maintenance
-description: Maintain SigmaOS-sigma-kernel (sigmaos): Maintain SigmaOS-sigma-kernel implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-sigma-kernel (sigmaos): Maintain SigmaOS-sigma-kernel implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-sigma-kernel Maintenance & Parity Skill
