@@ -1,58 +1,99 @@
 ---
 name: sigmaos-sigma-kernel-maintenance
-description: "Maintain SigmaOS-sigma-kernel (sigmaos): Maintain SigmaOS-sigma-kernel implementation, tests, security, and SigmaOS fleet parity."
+description: Maintenance rules, current status, competitor gap analysis, and verification gates for SigmaOS-sigma-kernel.
 ---
 
-# SigmaOS-sigma-kernel Maintenance & Parity Skill
+# SigmaOS-sigma-kernel — Component Maintenance Skill
 
-Use this skill whenever modifying `SigmaOS-sigma-kernel` code, manifests, tests, or documentation.
+Use this skill whenever modifying `SigmaOS-sigma-kernel` code, tests, manifests, or documentation.
 
-## 1. Current Component Status (Observed)
+## 1. Component Identity
 
-- **Component:** `SigmaOS-sigma-kernel` · **Version:** `0.1.0` · **Category:** `sigmaos` · **Maturity:** `Stable`
-- **Primary Language:** `Rust` · **Source Files:** 27 (9054 non-empty LOC) · **Dedicated Test Files:** 1
-- **Rust Safety Guard (`#![forbid(unsafe_code)]`):** Yes
-- **Provides:** `kernel`
-- **Depends On:** None declared
-- **Test Evidence:** Unit tests passing
-- **Next Milestone:** Integration testing
+| Field | Value |
+|-------|-------|
+| **Name** | `SigmaOS-sigma-kernel` |
+| **Kebab** | `sigma-kernel` |
+| **Description** | No description |
+| **Version** | 0.1.0 |
+| **Kind** | kernel |
+| **Category** | kernel |
+| **Language** | unknown |
+| **License** | GPL-3.0-or-later |
+| **Tier** | Not recorded |
+| **Provides** | "kernel" |
+| **Depends on** | None declared |
 
-## 2. Source of Truth
+## 2. Current Status
 
-- `COMPONENT.toml`: component contract (`provides`, `depends_on`), version, and maturity.
-- `STATUS.md` & `wiki/`: current working status, connections, and dated roadmap.
-- `tools-sigmaos.sh`: fleet interconnect hook.
-- Key source files: `src/agent.rs`, `src/bin/sigma-kernel/arch.rs`, `src/bin/sigma-kernel/main.rs`, `src/bin/sigma-kernel/pvh.asm`, `src/boot.rs`, `src/compositor.rs`, `src/console.rs`, `src/elf.rs`, `src/error.rs`, `src/fat32.rs`, `src/fb.rs`, `src/fb_console.rs`
+- **Working State:** Not recorded
+- **Maturity:** Not recorded
+- **Test Evidence:** Not recorded
+- **Next Milestone:** Not recorded
+- **CI Workflows:** Not recorded
+- **Git State:** Not recorded
 
-## 3. Domain Rules & Open-Source OS Parity (Kernel, Bootloader & Hardware Abstraction)
+## 3. Rules & Guidelines
 
-- **Competitor Parity Benchmarks (Internal Reference Only):** Arch/Linux LTS & hardened kernels, FreeBSD/OpenBSD kernel isolation, Redox/seL4 capability microkernel & Tock capsule patterns, systemd-boot/GRUB/Limine.
-- **SigmaOS Core Mandates:**
-  - **No Demo & No Stub:** ship real, tested code; never leave `todo!()` or dummy outputs.
-  - **SigmaOS Identity Only:** never leak upstream/external project names into shipped code, comments, or UI. Maintain `GPL-3.0-or-later`.
-  - **SOLID, GRASP & Systems Discipline:** Single Responsibility, Interface Segregation, Separation of Mechanism & Policy, Fail-Fast, Secure Defaults, DRY/KISS/YAGNI.
-  - **Git & Security Hygiene:** single `main` branch (feature branches only for isolated tests, merged after passing), zero hardcoded secrets, no stale tags/releases.
-- **Domain-Specific Rules:**
-  - Enforce strict memory discipline, deterministic error handling, and explicit hardware/ABI boundaries.
-  - Keep kernel/boot configuration declarative and swappable across Linux LTS/hardened and BSD-track targets.
-  - Validate boot parameters, partition UUIDs, and firmware paths fail-fast before mutating boot state.
-  - Never hardcode host-specific device paths or weaken Secure Boot / signature verification defaults.
+### 3.1 Non-Negotiable Directives (all SigmaOS repos)
 
-## 4. Known Gaps & Competitor Parity Checklist
+- **SigmaOS Identity Only:** No upstream distro names, trademarks, or project references in shipped code, CLI output, comments, or UI strings. Internal skills and gap matrices may name competitors for benchmarking only.
+- **No Demo, No Stub:** Every scaffold, `todo!()`, `unimplemented!()`, or dummy output must be real, tested, production-ready code before the work is considered done.
+- **No Unsafe Code:** Rust crates enforce `#![forbid(unsafe_code)]` at the crate root. Exceptions only for kernel/driver/FFI crates with explicit, justified, reviewed `unsafe` blocks.
+- **GPL-3.0-or-later:** All SigmaOS components carry `GPL-3.0-or-later`. Never introduce an incompatible license or strip license headers.
+- **Zero Hardcoded Secrets:** No API keys, tokens, passwords, or private keys in source, configuration files, or logs. Use environment variables or `SigmaOS-secret-manager`.
 
-- [ ] Verify swappable kernel/bootloader contract in `COMPONENT.toml` and `tools-sigmaos.sh`.
-- [ ] Add deterministic parser/config validation tests (including malformed boot entries and failure paths).
-- [ ] Document hardware/QEMU boot verification evidence in `STATUS.md` and `wiki/`.
+### 3.2 Component-Specific Rules
 
-## 5. Mandatory Verification Gate
+### Kernel-Specific Rules
+- **Memory Safety:** `#![forbid(unsafe_code)]` at crate root. Exceptions only for arch-specific code with explicit, justified `unsafe` blocks.
+- **Syscall Interface:** Stable syscall numbers; never break userspace ABI.
+- **Boot Verification:** QEMU boot test in CI for every kernel change.
+- **Module Isolation:** Each subsystem (scheduler, VFS, network, security) is a separate module with clear boundaries.
 
-Run these checks before committing or marking any change done (never report a check as passing unless run on the final tree):
+### 3.3 Build & Test Commands
 
 ```sh
-cargo fmt --all -- --check
-cargo clippy --all-targets --all-features -- -D warnings
-cargo build
-cargo test
+./tools-sigmaos.sh check
 ```
 
-When `[contract]` (`provides` or `depends_on`) changes, also run `make verify` in `SigmaOS`.
+## 4. Competitor Gap Analysis
+
+Compare this component against open-source operating system equivalents. Never surface competitor names in shipped code or UI — use them only in internal skills, gap matrices, and wiki benchmarks.
+
+| Competitor OS | Equivalent Feature | SigmaOS Status | Gap | Action |
+|---------------|-------------------|----------------|-----|--------|
+| Linux kernel (Arch stock, hardened, LTS) | Scheduler, VFS, syscall gate, memory | SigmaOS-kernel exists | Hardened kernel variants | Add hardened & LTS kernel tracks |
+| FreeBSD / OpenBSD kernel | BSD base system | Planned | No BSD kernel track | Add BSD kernel variants (roadmap) |
+
+## 5. Verification Gate (before any commit)
+
+```sh
+./tools-sigmaos.sh check
+```
+
+For `[contract]` (`provides` / `depends_on`) changes, also run:
+```sh
+make verify   # in sigmaos-work/SigmaOS/
+```
+
+## 6. Fleet Sync Requirements
+
+- Keep `COMPONENT.toml` truthful: `description` must not be a placeholder, `provides` and `depends_on` must be accurate.
+- Keep `AGENTS.md` current — must reference this skill and build/test commands.
+- Keep `tools-sigmaos.sh` functional (`info`, `test`, `build`, `check`, `status` commands).
+- Keep `wiki/` free of `$comp` placeholders; sync to GitHub Wiki (`SigmaOS.wiki.git`).
+- Keep `STATUS.md` dated and accurate.
+- Run `make verify` in `sigmaos-work/SigmaOS/` when `[contract]` fields change.
+
+## 7. How to Apply This Skill
+
+AI agents must load this skill before modifying `SigmaOS-sigma-kernel`:
+
+```
+Load: ~/.agents/skills/sigmaos-universal-component-maintenance/SKILL.md
+Load: ~/.agents/skills/sigmaos-engineering-principles-extended/SKILL.md
+Load: .agents/skills/sigmaos-sigma-kernel-maintenance/SKILL.md
+Load: skills/sigmaos-sigma-kernel-maintenance/SKILL.md   (alternate path)
+```
+
+For domain-specific rules (Debian packaging, kernel development, desktop GUI, network protocols, security/auth, storage/filesystem), also load the matching domain skill from `~/.agents/skills/`.
