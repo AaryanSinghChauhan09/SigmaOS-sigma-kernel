@@ -7,12 +7,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-sigma-kernel
-- **Description:** (no description)
-- **Implementation:** Rust crate — 27 source file(s), ~9749 LOC
+- **Description:** SigmaOS sigma-kernel - modular Rust crate for the SigmaOS system
+- **Implementation:** Rust — 29 source file(s), ~9807 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs: sync generated status/readme from fleet state (2026-12-21)
-- **Working tree:** clean
+- **Last commit:** docs(wiki): replace invented-API template with honest component summary (2026-12-21)
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
