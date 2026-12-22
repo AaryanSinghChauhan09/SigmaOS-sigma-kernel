@@ -1,6 +1,6 @@
 # SigmaOS-sigma-kernel
 
-- **Description:** SigmaOS component: SigmaOS-sigma-kernel
+- **Description:** SigmaOS sigma-kernel - modular Rust crate for the SigmaOS system
 - **Kind:** kernel
 - **Language:** Rust · **Maturity:** Stable
 - **Implementation:** Rust crate — 27 source file(s), ~9749 non-empty LOC
