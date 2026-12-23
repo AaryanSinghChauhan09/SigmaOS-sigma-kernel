@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS sigma-kernel - modular Rust crate for the SigmaOS system
+- **Description:** no_std operating system core — boot info parsing (Multiboot2/Limine), physical memory management, VFS with cpio initramfs, 16550 UART, VirtIO-MMIO queues, syscall ABI, and linear framebuffer output
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `sigmaos-sigma-kernel` · Version `0.1.0` · Kind `kernel` · Category `sigmaos`
 - **Declared Maturity:** `Stable` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No

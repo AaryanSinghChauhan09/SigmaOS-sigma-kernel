@@ -7,12 +7,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-sigma-kernel
-- **Description:** SigmaOS sigma-kernel - modular Rust crate for the SigmaOS system
+- **Description:** no_std operating system core — boot info parsing (Multiboot2/Limine), physical memory management, VFS with cpio initramfs, 16550 UART, VirtIO-MMIO queues, syscall ABI, and linear framebuffer output
 - **Implementation:** Rust — 29 source file(s), ~9807 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** fix: replace scaffold Apache-2.0 LICENSE with GPL-3.0-or-later text (2026-12-22)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** docs: regenerate README from component state (2026-12-23)
+- **Working tree:** 5 uncommitted change(s)
 
 ## Connection status
 

@@ -10,11 +10,13 @@ format = "source"
 id = "sigmaos-sigma-kernel"
 license = "GPL-3.0-or-later"
 
+description = "no_std operating system core \u2014 boot info parsing (Multiboot2/Limine), physical memory management, VFS with cpio initramfs, 16550 UART, VirtIO-MMIO queues, syscall ABI, and linear framebuffer output"
+
 [component.metadata]
 category = "sigmaos"
 branch = "main"
 docs = "github-wiki"
-description = "SigmaOS sigma-kernel - modular Rust crate for the SigmaOS system"
+description = "no_std operating system core \u2014 boot info parsing (Multiboot2/Limine), physical memory management, VFS with cpio initramfs, 16550 UART, VirtIO-MMIO queues, syscall ABI, and linear framebuffer output"
 
 [contract]
 provides = ["kernel"]

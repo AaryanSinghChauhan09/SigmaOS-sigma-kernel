@@ -1,6 +1,6 @@
 # SigmaOS-sigma-kernel
 
-- **Description:** SigmaOS component: SigmaOS-sigma-kernel
+- **Description:** no_std operating system core — boot info parsing (Multiboot2/Limine), physical memory management, VFS with cpio initramfs, 16550 UART, VirtIO-MMIO queues, syscall ABI, and linear framebuffer output
 - **Kind:** kernel
 - **Language:** Rust · **Maturity:** Stable
 - **Implementation:** Rust crate — 27 source file(s), ~9749 non-empty LOC

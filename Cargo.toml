@@ -3,7 +3,7 @@ name = "sigmaos-sigma-kernel"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS sigma-kernel - modular Rust crate for the SigmaOS system"
+description = "no_std operating system core — boot info parsing (Multiboot2/Limine), physical memory management, VFS with cpio initramfs, 16550 UART, VirtIO-MMIO queues, syscall ABI, and linear framebuffer output"
 
 [lib]
 name = "sigma_kernel"
